@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auditoria Pública PVSA-v2 & Chaves Ed25519 — AiQuimist</title>
+  <style>
+    :root {
+      --areia: #ECE7DE;
+      --cartao: #E2DCD1;
+      --divisoria: #CFC7B8;
+      --grafite: #1A1820;
+      --apoio: #6A6470;
+      --roxo: #5B3FD1;
+      --verde: #2E8C7E;
+      --alerta: #D7262B;
+      --escuro: #16141C;
+      --preto: #0B0B0C;
+      --cartao-escuro: #25222D;
+      --lilas: #A996FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--areia);
+      color: var(--grafite);
+      font-family: "AiQuimistFont", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    .hero {
+      background: var(--escuro);
+      color: #FFFFFF;
+      padding: 48px 32px;
+      border-bottom: 1px solid #25222D;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: #25222D;
+      color: #E9E6F5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 1.18;
+      margin: 0 0 12px 0;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h1 .accent { color: var(--lilas); }
+    .subtitle {
+      color: #C9C3D2;
+      font-size: 17px;
+      max-width: 820px;
+      margin: 0;
+    }
+    main { padding: 40px 32px 56px; }
+    h2 {
+      font-size: 23px;
+      margin: 32px 0 14px;
+      color: var(--grafite);
+      letter-spacing: -0.01em;
+    }
+    h2 span { color: var(--roxo); }
+    .card {
+      background: var(--cartao);
+      border: 1px solid var(--divisoria);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .note {
+      border-left: 4px solid var(--roxo);
+      background: var(--cartao);
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+    .warn {
+      border-left: 4px solid var(--alerta);
+      background: var(--cartao);
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    pre {
+      background: #16141C;
+      color: #F2EEE6;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--cartao);
+      border: 1px solid var(--divisoria);
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--divisoria);
+      vertical-align: top;
+    }
+    th {
+      background: #D9D2C5;
+      color: var(--grafite);
+      font-weight: 600;
+    }
+    .num { color: var(--verde); font-weight: 700; }
+    .hash { word-break: break-all; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+    nav a {
+      color: #E9E6F5;
+      text-decoration: none;
+      margin-right: 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--lilas);
+      padding-bottom: 2px;
+    }
+    footer {
+      background: var(--cartao);
+      border-top: 1px solid var(--divisoria);
+      padding: 22px 32px;
+      font-size: 13.5px;
+      color: var(--apoio);
+    }
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="topbar">
+        <img src="https://lh3.googleusercontent.com/d/1rHTmVe5L-nFcQ6eCz9u3nkGNm-1MJqb8=s0" alt="AiQuimist" width="155" height="35" />
+        <span class="pill">AUDITORIA PÚBLICA PVSA-V2</span>
+      </div>
+      <h1>Chaves públicas Ed25519 e <span class="accent">raiz global verificável</span> do Perceptrum</h1>
+      <p class="subtitle">Repositório público de verificação criptográfica por terceiros (zero código-fonte proprietário exposto).</p>
+      <nav style="margin-top:20px;">
+        <a href="./audit/index.html">Chaves Públicas Ed25519 &amp; Raiz Global</a>
+        <a href="./downloads/index.html">Hashes SHA-256 de Binários &amp; Instaladores</a>
+        <a href="./PVSA-v2-CONSOLIDATED.json">PVSA-v2-CONSOLIDATED.json</a>
+        <a href="./verify-pvsa-attestation.mjs">Verificador Aberto (370 linhas)</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      
+  <div class="card">
+    <strong>Raiz Global Única da Frota Multi-Máquina (PVSA-v2.0):</strong>
+    <div class="hash num" style="font-size:16px;margin-top:6px;">e594db6fc4c7f3605c7cdaba94ae1747a69359b3a3c8ea88eee4a5297ce6c8b4</div>
+    <div style="margin-top:8px;font-size:13.5px;color:#5E5866;">
+      SHA-256 de <code>PVSA-v2-CONSOLIDATED.json</code>: <span class="hash">f54677135985f549a10bc3a22efa8851440587982377dd3136783638ad03871e</span><br/>
+      Verificador aberto <code>verify-pvsa-attestation.mjs</code>: <span class="num">370 linhas exatas</span> · SHA-256 <span class="hash">4ea1a73781932025482f212caede5fdaa85d1b5935f948923795f2e2f55abfba</span>
+    </div>
+  </div>
+
+  <h2>Chaves Públicas <span>Ed25519</span> das 5 Máquinas Físicas (7 Alvos Auditados)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID da Chave</th>
+        <th>Máquina Física &amp; Alvos</th>
+        <th>Fingerprint SHA-256 (SPKI PEM)</th>
+        <th>Chave Pública PEM</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>HOST-KEY-01-WINDOWS-X64</strong><br/><code>01-windows-x64-ed25519-public.pem</code></td>
+        <td>Windows 11 Pro x64 Workstation (RTX 5090)<br/><small>01 — Windows-11-x64-RTX-5090</small></td>
+        <td class="hash num">eb212d61fd84c952441202a9dd24abc5e4d3373eeb9f6b9988143cd4fb90e54a</td>
+        <td><pre style="margin:0;font-size:11px;">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAI7zyKKpZIOhobYUXKKTG+6hWlKalzuRx+ZR3PIuiwFU=
+-----END PUBLIC KEY-----</pre></td>
+      </tr>
+<tr>
+        <td><strong>HOST-KEY-02-MACOS-M5-AND-IOS</strong><br/><code>02-macos-m5-pro-and-ios-ed25519-public.pem</code></td>
+        <td>MacBook Pro Apple M5 Pro arm64 (macOS + Mobile iOS/iPadOS Swift)<br/><small>02 — MacBook-Pro-M5-Pro-arm64 · 06 — Mobile-iOS-iPadOS-Swift-Mac-M5</small></td>
+        <td class="hash num">135778916df973fb123226d3eca6978df698d62a1f7d8e57e43a27fc587b8d3f</td>
+        <td><pre style="margin:0;font-size:11px;">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAKiuttR9DNU6AMoX8ODJL1GRV5dAdOF9DoEWVQMsAsBE=
+-----END PUBLIC KEY-----</pre></td>
+      </tr>
+<tr>
+        <td><strong>HOST-KEY-03-MACOS-M4</strong><br/><code>03-macos-m4-pro-ed25519-public.pem</code></td>
+        <td>MacBook Pro Apple Silicon M4 arm64 (Reproducible Build Verifier Host)<br/><small>03 — MacBook-Pro-M4-Pro-arm64</small></td>
+        <td class="hash num">f78f956b6d2dcb7a73b76192a4879f0659abdb81fcb25c13082e579cb2fb21ed</td>
+        <td><pre style="margin:0;font-size:11px;">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAtx/ock+7hKTz6gYkKsq2CJREDjknzfJ92yboiB40aO0=
+-----END PUBLIC KEY-----</pre></td>
+      </tr>
+<tr>
+        <td><strong>HOST-KEY-04-ASUS-UBUNTU-AND-ANDROID</strong><br/><code>04-asus-ubuntu-and-android-ed25519-public.pem</code></td>
+        <td>ASUS Ubuntu 26.04.1 LTS Desktop x64 (Desktop + Mobile Android Kotlin SDK 35)<br/><small>04 — ASUS-Ubuntu-Desktop-x64 · 07 — Mobile-Android-Kotlin-SDK35-ASUS-Ubuntu</small></td>
+        <td class="hash num">36136a08a1b54216f88792a665d1513d55fefed3871527d53da33676de849a39</td>
+        <td><pre style="margin:0;font-size:11px;">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEACZ5jV3+oDbjKgiVutZtwW+ywC/XrO+JQgkaCL4Z1PuQ=
+-----END PUBLIC KEY-----</pre></td>
+      </tr>
+<tr>
+        <td><strong>HOST-KEY-05-UBUNTU-SERVER-4XA16</strong><br/><code>05-ubuntu-server-4xa16-ed25519-public.pem</code></td>
+        <td>Ubuntu 22.04.5 LTS Server x64 (4x NVIDIA A16 Multi-GPU Headless)<br/><small>05 — Ubuntu-Server-4x-NVIDIA-A16-x64</small></td>
+        <td class="hash num">53c9672953cda1a7305f790617bc57874a0769413d7370f8b0432e4da42589e6</td>
+        <td><pre style="margin:0;font-size:11px;">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEABpVBSbVU3MsBAk8iFREA93UXTEgt+N9R4WRo8YpxRro=
+-----END PUBLIC KEY-----</pre></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Verificação Independente por <span>Terceiros</span></h2>
+  <div class="note">
+    Qualquer auditor externo pode validar todas as 7 assinaturas Ed25519 (RFC 8032), as 49 provas de inclusão de Merkle, os 50 compromissos de compilação/testes/benchmarks e os 7 livros-razão desde o elo nº 1 com Node.js padrão (zero dependências externas):
+    <pre>node verify-pvsa-attestation.mjs PVSA-v2-CONSOLIDATED.json --ledgers-dir livros-razao-completos --logs-root logs-brutos</pre>
+  </div>
+
+  <h2>Registro <span>DNS TXT</span> Canônico (_pvsa.aiquimist.com)</h2>
+  <div class="card">
+    <div>Registro TXT pronto para publicação na zona DNS autoritativa:</div>
+    <pre>_pvsa.aiquimist.com. 300 IN TXT "v=PVSA2; root=e594db6fc4c7f3605c7cdaba94ae1747a69359b3a3c8ea88eee4a5297ce6c8b4; k1=eb212d61fd84c952; k2=135778916df973fb; k3=f78f956b6d2dcb7a; k4=36136a08a1b54216; k5=53c9672953cda1a7"</pre>
+  </div>
+
+    </div>
+  </main>
+  <footer>
+    <div class="container foot-row">
+      <span>Criamos o que vem depois.</span>
+      <span>contact@aiquimist.com · aiquimist.ai · @aiquimist</span>
+    </div>
+  </footer>
+</body>
+</html>
