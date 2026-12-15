@@ -1,0 +1,102 @@
+{
+  "schema_version": "aiquimist.pvsa.external-publication.v2.0",
+  "published_at_utc": "2026-12-15T15:35:27.101Z",
+  "global_fleet_custody_root_sha256": "e594db6fc4c7f3605c7cdaba94ae1747a69359b3a3c8ea88eee4a5297ce6c8b4",
+  "consolidated_attestation_sha256": "f54677135985f549a10bc3a22efa8851440587982377dd3136783638ad03871e",
+  "verifier": {
+    "file_name": "verify-pvsa-attestation.mjs",
+    "exact_line_count": 370,
+    "sha256": "4ea1a73781932025482f212caede5fdaa85d1b5935f948923795f2e2f55abfba"
+  },
+  "external_channels": {
+    "public_github_repository": {
+      "status": "PUBLISHED_LIVE_HTTP_200",
+      "repository_url": "https://github.com/MarcelloGuimaraes66/aiquimist-pvsa-public-audit",
+      "commit_sha": "57712df9bba78878c853b566a2268712e1428d14",
+      "raw_consolidated_url": "https://raw.githubusercontent.com/MarcelloGuimaraes66/aiquimist-pvsa-public-audit/main/PVSA-v2-CONSOLIDATED.json",
+      "raw_installer_manifest_url": "https://raw.githubusercontent.com/MarcelloGuimaraes66/aiquimist-pvsa-public-audit/main/INSTALLER-SHA256-MANIFEST.json"
+    },
+    "public_github_pages_portal": {
+      "status": "PUBLISHED_LIVE_HTTP_200",
+      "audit_keys_page_url": "https://marcelloguimaraes66.github.io/aiquimist-pvsa-public-audit/audit/",
+      "downloads_sha256_page_url": "https://marcelloguimaraes66.github.io/aiquimist-pvsa-public-audit/downloads/"
+    },
+    "independent_public_github_gist": {
+      "status": "PUBLISHED_LIVE_HTTP_200",
+      "gist_url": "https://gist.github.com/MarcelloGuimaraes66/56997b887d670f6385d085d03cffa60f"
+    },
+    "aiquimist_com_audit_endpoint": {
+      "status": "EXTERNAL_CREDENTIAL_BLOCKER_RECORDED_HTTP_404",
+      "probed_url": "https://aiquimist.com/audit",
+      "observed_http_status": 404,
+      "explanation": "aiquimist.com is behind Cloudflare and nginx/1.18.0 on an external production web host whose SSH deploy key and Cloudflare API token are outside the 5 audited lab machines. Static deployment files are packaged ready-to-upload in chaves-publicas/pacote-pronto-aiquimist-com-audit-e-dns-txt/.",
+      "signed_raw_log": "publicacao-externa/c7-probe-aiquimist-audit-and-dns-txt.log"
+    },
+    "domain_dns_txt_record": {
+      "status": "EXTERNAL_CREDENTIAL_BLOCKER_RECORDED_NXDOMAIN",
+      "probed_record": "_pvsa.aiquimist.com",
+      "observed_dns_response": "NXDOMAIN",
+      "ready_to_publish_txt_record": "_pvsa.aiquimist.com. 300 IN TXT \"v=PVSA2; root=e594db6fc4c7f3605c7cdaba94ae1747a69359b3a3c8ea88eee4a5297ce6c8b4; k1=eb212d61fd84c952; k2=135778916df973fb; k3=f78f956b6d2dcb7a; k4=36136a08a1b54216; k5=53c9672953cda1a7\"",
+      "signed_raw_log": "publicacao-externa/c7-probe-aiquimist-audit-and-dns-txt.log"
+    }
+  },
+  "public_keys": [
+    {
+      "key_id": "HOST-KEY-01-WINDOWS-X64",
+      "pem_file": "01-windows-x64-ed25519-public.pem",
+      "host_label": "Windows 11 Pro x64 Workstation (RTX 5090)",
+      "targets_covered": [
+        "01 — Windows-11-x64-RTX-5090"
+      ],
+      "algorithm": "Ed25519 (RFC 8032 / SPKI PEM)",
+      "fingerprint_sha256": "eb212d61fd84c952441202a9dd24abc5e4d3373eeb9f6b9988143cd4fb90e54a",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAI7zyKKpZIOhobYUXKKTG+6hWlKalzuRx+ZR3PIuiwFU=\n-----END PUBLIC KEY-----"
+    },
+    {
+      "key_id": "HOST-KEY-02-MACOS-M5-AND-IOS",
+      "pem_file": "02-macos-m5-pro-and-ios-ed25519-public.pem",
+      "host_label": "MacBook Pro Apple M5 Pro arm64 (macOS + Mobile iOS/iPadOS Swift)",
+      "targets_covered": [
+        "02 — MacBook-Pro-M5-Pro-arm64",
+        "06 — Mobile-iOS-iPadOS-Swift-Mac-M5"
+      ],
+      "algorithm": "Ed25519 (RFC 8032 / SPKI PEM)",
+      "fingerprint_sha256": "135778916df973fb123226d3eca6978df698d62a1f7d8e57e43a27fc587b8d3f",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAKiuttR9DNU6AMoX8ODJL1GRV5dAdOF9DoEWVQMsAsBE=\n-----END PUBLIC KEY-----"
+    },
+    {
+      "key_id": "HOST-KEY-03-MACOS-M4",
+      "pem_file": "03-macos-m4-pro-ed25519-public.pem",
+      "host_label": "MacBook Pro Apple Silicon M4 arm64 (Reproducible Build Verifier Host)",
+      "targets_covered": [
+        "03 — MacBook-Pro-M4-Pro-arm64"
+      ],
+      "algorithm": "Ed25519 (RFC 8032 / SPKI PEM)",
+      "fingerprint_sha256": "f78f956b6d2dcb7a73b76192a4879f0659abdb81fcb25c13082e579cb2fb21ed",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtx/ock+7hKTz6gYkKsq2CJREDjknzfJ92yboiB40aO0=\n-----END PUBLIC KEY-----"
+    },
+    {
+      "key_id": "HOST-KEY-04-ASUS-UBUNTU-AND-ANDROID",
+      "pem_file": "04-asus-ubuntu-and-android-ed25519-public.pem",
+      "host_label": "ASUS Ubuntu 26.04.1 LTS Desktop x64 (Desktop + Mobile Android Kotlin SDK 35)",
+      "targets_covered": [
+        "04 — ASUS-Ubuntu-Desktop-x64",
+        "07 — Mobile-Android-Kotlin-SDK35-ASUS-Ubuntu"
+      ],
+      "algorithm": "Ed25519 (RFC 8032 / SPKI PEM)",
+      "fingerprint_sha256": "36136a08a1b54216f88792a665d1513d55fefed3871527d53da33676de849a39",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACZ5jV3+oDbjKgiVutZtwW+ywC/XrO+JQgkaCL4Z1PuQ=\n-----END PUBLIC KEY-----"
+    },
+    {
+      "key_id": "HOST-KEY-05-UBUNTU-SERVER-4XA16",
+      "pem_file": "05-ubuntu-server-4xa16-ed25519-public.pem",
+      "host_label": "Ubuntu 22.04.5 LTS Server x64 (4x NVIDIA A16 Multi-GPU Headless)",
+      "targets_covered": [
+        "05 — Ubuntu-Server-4x-NVIDIA-A16-x64"
+      ],
+      "algorithm": "Ed25519 (RFC 8032 / SPKI PEM)",
+      "fingerprint_sha256": "53c9672953cda1a7305f790617bc57874a0769413d7370f8b0432e4da42589e6",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABpVBSbVU3MsBAk8iFREA93UXTEgt+N9R4WRo8YpxRro=\n-----END PUBLIC KEY-----"
+    }
+  ]
+}
